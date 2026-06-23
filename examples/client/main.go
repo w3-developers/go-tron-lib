@@ -51,6 +51,13 @@ func main() {
 
 	log.Printf("signedTx: %s", signedTx)
 
+	txID, err := tron.GetTxIDFromSignedTx(signedTx)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	log.Printf("txID: %s", txID)
+
 	resp, err := client.BroadcastTransaction(context.Background(), signedTx)
 	if err != nil {
 		log.Fatal(err)
